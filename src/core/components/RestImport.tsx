@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import ConfigModel from './ConfigModel'
 import '../../i18n';
 import MonacoEditor from './MonacoEditor'
+import { isSmileMediaType } from './common/smile.utils'
 import Snackbar from '@mui/material/Snackbar';
 import X2JS from "x2js";
 
@@ -219,6 +220,9 @@ export const defaultContentTypes = [
     },
     {
         label: 'application/x-www-form-urlencoded', value: 'application/x-www-form-urlencoded'
+    },
+    {
+        label: 'application/x-jackson-smile', value: 'application/x-jackson-smile'
     },
     {
         label: 'application/xml', value: "application/xml"
@@ -954,7 +958,7 @@ export default function RestImport({ language, restImportConfig }: { language: s
                     } else {
                         requestConfig = {
                             url: requestAPI,
-                            headers: { ...header, 'Content-Type': contentTypeCheck ? 'multipart/form-data' : header['Content-Type'] },
+                            headers: { ...header, 'Content-Type': contentTypeCheck ? 'multipart/form-data' : (header['Content-Type'] || (isSmileMediaType(contentType) ? contentType : undefined)) },
                             method: httpMethod,
                             data: contentTypeCheck ? constructMultipartReqBody() : bodyParams,
                             authDetails: httpAuth === "NONE" ? null : httpAuth === "BASIC" ? { type: "BASIC" } : { type: "OAUTH2", providerId: providerId },
