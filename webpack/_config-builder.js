@@ -54,7 +54,7 @@ export default function buildConfig(
       }),
     }),
     new webpack.ProvidePlugin({
-      process: "process/browser",
+      process: "process/browser.js",
       Buffer: ["buffer", "Buffer"],
     }),
   ]
